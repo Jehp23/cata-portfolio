@@ -1,26 +1,342 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0f0d;
+  --foreground: #f0ebe3;
+  --muted: #8a9e8a;
+
+  --yungas: #1e4a35;
+  --yungas-light: #4a8f6e;
+  --yungas-mist: #8ec4a8;
+  --quebrada: #b84e1a;
+  --quebrada-light: #e8956b;
+  --lapacho: #d4879a;
+  --lapacho-light: #f0b8c8;
+  --larimar: #2d7a9e;
+  --larimar-light: #6bb8d4;
+  --gold: #c9a04a;
+  --moss: #3d5c3a;
+  --fern: #5a8f5a;
+  --bark: #2a1f14;
+  --canopy: #0f1a12;
+  --tierra: #6b3d1f;
+
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-yungas: var(--yungas);
+  --color-yungas-light: var(--yungas-light);
+  --color-yungas-mist: var(--yungas-mist);
+  --color-quebrada: var(--quebrada);
+  --color-quebrada-light: var(--quebrada-light);
+  --color-lapacho: var(--lapacho);
+  --color-lapacho-light: var(--lapacho-light);
+  --color-larimar: var(--larimar);
+  --color-larimar-light: var(--larimar-light);
+  --color-gold: var(--gold);
+  --color-moss: var(--moss);
+  --color-fern: var(--fern);
+  --color-bark: var(--bark);
+  --color-canopy: var(--canopy);
+  --color-tierra: var(--tierra);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--fern) 40%, transparent);
+  color: var(--foreground);
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.text-gradient-magic {
+  background: linear-gradient(
+    135deg,
+    var(--lapacho-light) 0%,
+    var(--yungas-mist) 40%,
+    var(--fern) 70%,
+    var(--gold) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-forest {
+  background: linear-gradient(
+    135deg,
+    var(--yungas-mist) 0%,
+    var(--fern) 50%,
+    var(--gold) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--canopy) 60%, transparent);
+  backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in srgb, var(--fern) 15%, transparent);
+}
+
+.glass-moss {
+  background: color-mix(in srgb, var(--moss) 20%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--fern) 20%, transparent);
+}
+
+.glow-fern {
+  box-shadow: 0 0 80px color-mix(in srgb, var(--fern) 25%, transparent);
+}
+
+.glow-lapacho {
+  box-shadow: 0 0 60px color-mix(in srgb, var(--lapacho) 25%, transparent);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(3deg);
+  }
+}
+
+@keyframes leaf-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg) translateX(80px);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes firefly {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: translate(0, 0) scale(0.8);
+  }
+  25% {
+    opacity: 0.9;
+    transform: translate(10px, -15px) scale(1.2);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate(-5px, -25px) scale(1);
+  }
+  75% {
+    opacity: 0.8;
+    transform: translate(15px, -10px) scale(1.1);
+  }
+}
+
+@keyframes aurora-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes root-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-sway {
+  animation: sway 4s ease-in-out infinite;
+}
+
+.animate-aurora {
+  background-size: 400% 400%;
+  animation: aurora-shift 20s ease infinite;
+}
+
+.section-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--fern);
+}
+
+.btn-magic {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--fern) 20%, transparent);
+  transition: box-shadow 0.4s ease;
+}
+
+.btn-magic:hover {
+  box-shadow: 0 0 50px color-mix(in srgb, var(--fern) 35%, transparent);
+}
+
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--fern) 8%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--fern) 12%, transparent);
+}
+
+.btn-magic-shimmer {
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+.btn-magic:hover .btn-magic-shimmer {
+  transform: translateX(120%);
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(142, 196, 168, 0.08) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.card-shine:hover::after {
+  transform: translateX(120%);
+}
+
+.frame-jujeño {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--yungas) 12%, transparent) 0%,
+    color-mix(in srgb, var(--canopy) 80%, transparent) 50%,
+    color-mix(in srgb, var(--quebrada) 8%, transparent) 100%
+  );
+  border-radius: 1.25rem;
+}
+
+.pattern-aguayo {
+  background-image:
+    repeating-linear-gradient(
+      52deg,
+      transparent,
+      transparent 10px,
+      rgba(201, 160, 74, 0.025) 10px,
+      rgba(201, 160, 74, 0.025) 11px
+    ),
+    repeating-linear-gradient(
+      -38deg,
+      transparent,
+      transparent 14px,
+      rgba(184, 78, 26, 0.02) 14px,
+      rgba(184, 78, 26, 0.02) 15px
+    );
+}
+
+.vignette-soft {
+  box-shadow: inset 0 0 80px rgba(8, 11, 18, 0.55);
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.text-gradient-jujuy {
+  background: linear-gradient(
+    90deg,
+    var(--yungas-mist) 0%,
+    var(--fern) 40%,
+    var(--quebrada-light) 75%,
+    var(--gold) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmer-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canopy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--fern) 60%, var(--moss));
+  border-radius: 3px;
 }
